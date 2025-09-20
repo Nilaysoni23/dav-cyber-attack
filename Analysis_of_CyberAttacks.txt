@@ -1,0 +1,1080 @@
+1. Load necessary libraries and dataset
+
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+# Load the dataset
+df = pd.read_csv("E:/dav/cybersecurity_attacks.csv")
+# Display the first 5 rows
+df.head()
+
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+
+2. Check dataset information and missing values
+
+import pandas as pd
+import numpy as np
+# Load the dataset
+df = pd.read_csv("E:/dav/cybersecurity_attacks.csv")
+df.info()
+df.isnull().sum()
+
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+
+3. Summary statistics of numerical columns
+
+import pandas as pd
+import numpy as np
+# Load the dataset
+df = pd.read_csv("E:/dav/cybersecurity_attacks.csv")
+df.describe()
+
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+
+4. Count unique values in categorical columns
+
+import pandas as pd
+import numpy as np
+# Load the dataset
+df = pd.read_csv("E:/dav/cybersecurity_attacks.csv")
+df.nunique()
+
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+
+5. Fill missing values in 'Malware Indicators' with 'None'
+
+import pandas as pd
+import numpy as np
+# Create a sample DataFrame
+data = {'Malware Indicators': [np.nan, 'Indicator A', np.nan, 'Indicator B']}
+df = pd.DataFrame(data)
+# Solve the error using direct assignment:
+df['Malware Indicators'] = df['Malware Indicators'].fillna('None')
+print(df)
+
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+
+6. Convert 'Timestamp' column to datetime format
+
+import pandas as pd
+# Create a sample DataFrame (replace with your actual data)
+data = {'Date': ['2023-10-26', '2023-10-27', '2023-10-28'], 'Value': [10, 20, 30]}
+df = pd.DataFrame(data)
+
+# Check the column names
+print(df.columns)
+
+# Corrected code (assuming the date information is in the 'Date' column)
+if 'Date' in df.columns:
+    df['Timestamp'] = pd.to_datetime(df['Date'])
+    print(df) #print the dataframe to view the newly created column.
+else:
+    print("'Date' column not found. Please verify the column name.")
+
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+
+7. Extract hour, day, and month from 'Timestamp'
+
+import pandas as pd
+df['Hour'] = df['Timestamp'].dt.hour
+df['Day'] = df['Timestamp'].dt.day
+df['Month'] = df['Timestamp'].dt.month
+print(df)
+
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+
+8. Firewall & IDS/IPS Analysis 
+
+import pandas as pd
+import numpy as np
+# Load the dataset
+df = pd.read_csv("E:/dav/cybersecurity_attacks.csv")
+print("Most Frequent Firewall Alerts:\n", df['Firewall Logs'].value_counts().head(5))
+print("Most Common IDS/IPS Alerts:\n", df['IDS/IPS Alerts'].value_counts().head(5))
+print("Most Common Firewall Actions:\n", df.groupby('Firewall Logs')['Action Taken'].value_counts())
+print("IDS/IPS Detection Rate:", (df['IDS/IPS Alerts'].notnull().sum() / len(df)) * 100)
+print("Alert Patterns vs Severity:\n", df.groupby('Severity Level')['IDS/IPS Alerts'].value_counts())
+
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+
+9. Find the top 10 most common attack types
+
+import pandas as pd
+# Create a sample DataFrame (replace with your actual data)
+data = {'Attack_Type': ['DoS', 'DDoS', 'DoS', 'Benign', 'DDoS', 'Benign', 'DoS']}
+df = pd.DataFrame(data)
+# Check the column names
+print(df.columns)
+# Corrected code (using the correct column name 'Attack_Type')
+if 'Attack_Type' in df.columns:
+    print(df['Attack_Type'].value_counts().head(10))
+else:
+    print("'Attack_Type' column not found. Please verify the column name.")
+
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+
+10. Find the most targeted destination IP addresses
+
+import pandas as pd
+df = pd.read_csv("E:/dav/cybersecurity_attacks.csv")
+print(df['Destination IP Address'].value_counts().head(10))
+
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+
+11. Identify protocols used in the dataset
+
+import pandas as pd
+df = pd.read_csv("E:/dav/cybersecurity_attacks.csv")
+df['Protocol'].value_counts()
+
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+
+12. Filter attacks with 'High' severity level
+
+import pandas as pd
+import numpy as np
+# Load the dataset
+df = pd.read_csv("E:/dav/cybersecurity_attacks.csv")
+high_severity_attacks = df[df['Severity Level'] == 'High']
+high_severity_attacks.head()
+
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+
+13. Count the number of alerts triggered by the IDS/IPS system
+
+import pandas as pd
+df = pd.read_csv("E:/dav/cybersecurity_attacks.csv")
+df['IDS/IPS Alerts'].value_counts()
+
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+
+14. Identify top 5 source IPs generating the most traffic
+
+import pandas as pd
+df = pd.read_csv("E:/dav/cybersecurity_attacks.csv")
+df['Source IP Address'].value_counts().head(5)
+ 
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+
+15. Analyze the frequency of traffic types
+
+import pandas as pd
+df = pd.read_csv("E:/dav/cybersecurity_attacks.csv")
+df['Traffic Type'].value_counts()
+
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+
+16. Create a new feature: Packet Length per Protocol
+
+import pandas as pd
+import numpy as np
+# Load the dataset
+df = pd.read_csv("E:/dav/cybersecurity_attacks.csv")
+df['Avg Packet Length per Protocol'] = df.groupby('Protocol')['Packet Length'].transform('mean')
+df.head()
+
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+
+17.Detect Missing Values in Key Columns
+
+import pandas as pd
+import numpy as np
+# Load the dataset
+df = pd.read_csv("E:/dav/cybersecurity_attacks.csv")
+missing_values = df[['Malware Indicators', 'Attack Type']].isnull().sum()
+print(missing_values)
+
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+
+18. Extract the top 5 geolocation regions experiencing most attacks
+
+import pandas as pd
+import numpy as np
+# Load the dataset
+df = pd.read_csv("E:/dav/cybersecurity_attacks.csv")
+df['Geo-location Data'].value_counts().head(5)
+
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+
+19. Check if the attack types correlate with certain firewall logs
+
+import pandas as pd
+import numpy as np
+# Load the dataset
+df = pd.read_csv("E:/dav/cybersecurity_attacks.csv")
+df.groupby('Attack Type')['Firewall Logs'].count().sort_values(ascending=False).head(10)
+
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+
+20. Geolocation & Network Analysis
+
+import pandas as pd
+df = pd.read_csv("E:/dav/cybersecurity_attacks.csv")
+# Most Attacked Geolocation
+print("Most Attacked Geolocation:")
+print("+--------------------------+")
+print(f"| {df['Geo-location Data'].value_counts().idxmax():<24} |")
+print("+--------------------------+")
+# Attack Patterns per Network Segment
+print("\nAttack Patterns per Network Segment:")
+print("+--------------------+--------------------+-------+")
+print("| Network Segment    | Attack Type        | Count |")
+print("+--------------------+--------------------+-------+")
+for (network_segment, attack_type), count in df.groupby('Network Segment')['Attack Type'].value_counts().items():
+    print(f"| {network_segment:<19} | {attack_type:<19} | {count:>5} |")
+print("+--------------------+--------------------+-------+")
+
+# Severity Level by Location
+print("\nSeverity Level by Location:")
+print("+--------------------------+--------------------+-------+")
+print("| Geo-location Data        | Severity Level     | Count |")
+print("+--------------------------+--------------------+-------+")
+for (geo_location, severity_level), count in df.groupby('Geo-location Data')['Severity Level'].value_counts().items():
+    print(f"| {geo_location:<25} | {severity_level:<19} | {count:>5} |")
+print("+--------------------------+--------------------+-------+")
+
+# Most Common Destination IP
+print("\nMost Common Destination IP:")
+print("+---------------------+")
+print(f"| {df['Destination IP Address'].value_counts().idxmax():<19} |")
+print("+---------------------+")
+
+# Proxy Usage Percentage
+print("\nProxy Usage Percentage:")
+print("+--------------------------+")
+print(f"| {df['Proxy Information'].notnull().sum() / len(df) * 100:>24.2f}% |")
+print("+--------------------------+")
+
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+
+21. Removing outlier 
+
+import pandas as pd 
+
+# Load the CSV file
+df = pd.read_csv("E:/dav/cybersecurity_attacks.csv")
+for col in df.select_dtypes(include='number'):
+    Q1, Q3 = df[col].quantile([0.25, 0.75])
+    IQR = Q3 - Q1
+    df = df[(df[col] >= Q1 - 1.5 * IQR) & (df[col] <= Q3 + 1.5 * IQR)]
+print("Cleaned Data Shape:", df.shape)
+print("\nCleaned Data Preview:")
+print(df.head())
+
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+
+1.Scatter Plot of Packet Length vs Anomaly Score 
+
+import matplotlib.pyplot as plt
+import pandas as pd
+
+# Sample data extracted from your document
+data = {
+    "Attack Type": ["DDoS", "Malware", "Phishing", "Ransomware", "SQL Injection"],
+    "Anomaly Score": [75, 88, 55, 92, 60],
+    "Packet Length": [500, 1200, 450, 1300, 700],
+}
+
+# Creating a DataFrame
+df = pd.DataFrame(data)
+
+# Print Table
+print("Table Representation:")
+print(df)
+print("\n") #add a new line for better visual separation
+
+# Creating scatter plot
+plt.figure(figsize=(8, 6))  # Adjust figure size
+plt.scatter(df["Packet Length"], df["Anomaly Score"], color='red', marker='o', s=80)
+
+# Labels and title
+plt.xlabel("Packet Length", fontsize=12)
+plt.ylabel("Anomaly Score", fontsize=12)
+plt.title("Scatter Plot of Packet Length vs Anomaly Score", fontsize=14)
+
+# Annotate points with Attack type
+for i, row in df.iterrows():
+    plt.annotate(row['Attack Type'], (row['Packet Length'], row['Anomaly Score']),
+                 textcoords="offset points", xytext=(5, 5), ha='left', fontsize=8)
+
+# Add gridlines
+plt.grid(True, linestyle='--', alpha=0.6)
+
+# Improve plot aesthetics
+plt.tight_layout()
+
+# Show plot
+plt.show()
+
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+
+2.Scatter Plot of Attack Type vs Anomaly Scores
+
+import matplotlib.pyplot as plt
+import seaborn as sns
+import pandas as pd
+
+# Sample data
+data = {
+    "Attack Type": ["DDoS", "Malware", "Phishing", "Ransomware", "SQL Injection", "DDoS", "Malware"],
+    "Anomaly Scores": [75, 88, 55, 92, 60, 80, 70],
+    "Severity Level": ["High", "Critical", "Medium", "Critical", "Medium", "High", "High"]
+}
+
+df = pd.DataFrame(data)
+
+# Print Table
+print("Table Representation:")
+print(df)
+print("\n") #add a new line for better visual separation.
+
+# Create Scatter Plot
+plt.figure(figsize=(10, 6))  # Increased figure size for better readability
+sns.scatterplot(data=df, x='Attack Type', y='Anomaly Scores', hue='Severity Level', s=100) #Increased marker size
+
+# Rotate x-axis labels
+plt.xticks(rotation=45, ha='right')
+
+# Set plot title and labels
+plt.title("Scatter Plot of Attack Type vs Anomaly Scores", fontsize=16)
+plt.xlabel("Attack Type", fontsize=12)
+plt.ylabel("Anomaly Scores", fontsize=12)
+
+# Improve legend
+plt.legend(title="Severity", fontsize=10)
+
+plt.tight_layout()
+plt.show()
+
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+
+3. Plot packet length distribution 
+
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# Load the CSV data
+df = pd.read_csv("E:/dav/cybersecurity_attacks.csv")
+
+# Display the first few rows of the table
+print("Table (First 5 Rows):")
+print(df.head())
+print("\n")  # Add a newline for separation
+
+# Create the histogram
+plt.figure(figsize=(10, 6))  # Increased figure size for better viewing
+sns.histplot(df['Packet Length'], bins=50, kde=True)
+plt.title("Packet Length Distribution", fontsize=16)
+plt.xlabel("Packet Length", fontsize=12)
+plt.ylabel("Frequency", fontsize=12)
+plt.grid(axis='y', linestyle='--', alpha=0.75) #add grid lines
+plt.tight_layout() #avoid cutoff labels.
+plt.show()
+
+#Display statistical description of the Packet Length column.
+print("Packet Length Statistics:")
+print(df['Packet Length'].describe()) 
+
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+
+4. Payload length distributer 
+
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Assuming df is already loaded from a CSV (replace with your loading method)
+# Example: df = pd.read_csv("your_file.csv")
+
+# If 'Payload Data' column exists, calculate its length
+if 'Payload Data' in df.columns:
+    df['Payload Length'] = df['Payload Data'].str.len()
+
+    # Print the first few rows of the table
+    print("Table (First 5 Rows):")
+    print(df.head())
+    print("\n")  # Add newline for separation
+
+    # Create the histogram
+    plt.figure(figsize=(10, 6))
+    sns.histplot(df['Payload Length'], bins=50, kde=True)
+    plt.title("Payload Length Distribution", fontsize=16)
+    plt.xlabel("Payload Length", fontsize=12)
+    plt.ylabel("Frequency", fontsize=12)
+    plt.grid(axis='y', linestyle='--', alpha=0.75)  # Add gridlines
+    plt.tight_layout() #avoid cutoff labels.
+    plt.show()
+
+    # Display statistical description of the Payload Length column.
+    print("Payload Length Statistics:")
+    print(df['Payload Length'].describe())
+
+else:
+    print("Error: 'Payload Data' column not found in DataFrame.")
+
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+
+5. Create a pie chart for protocol distribution 
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the CSV data
+df = pd.read_csv("E:/dav/cybersecurity_attacks.csv")
+
+# Calculate protocol counts
+protocol_counts = df['Protocol'].value_counts()
+
+# Print the table (protocol counts)
+print("Protocol Counts Table:")
+print(protocol_counts)
+print("\n")  # Add a newline for separation
+
+# Create the pie chart
+plt.figure(figsize=(7, 7))
+c = ['aqua', 'deeppink', 'lawngreen']  # Colors for the pie chart
+
+plt.pie(protocol_counts,
+        labels=protocol_counts.index,
+        colors=c,
+        autopct='%1.1f%%',
+        shadow=True,
+        startangle=180,
+        wedgeprops={'edgecolor': 'black'},
+        textprops={'fontsize': 10, 'color': 'red'},
+        rotatelabels=True,
+        counterclock=False)
+
+plt.title("Protocol Distribution", fontsize=16)  # Increased title font size
+plt.show()
+
+#display the unique protocols found.
+print("Unique Protocols:")
+print(df['Protocol'].unique())
+print(df['Protocol'].unique())
+
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+
+6.Alerts/warnings Distributor 
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Assuming df is already loaded from a CSV (replace with your loading method)
+# Example: df = pd.read_csv("your_file.csv")
+
+# Calculate alerts/warnings counts
+alerts_counts = df['Alerts/Warnings'].value_counts()
+
+# Print the table (alerts/warnings counts)
+print("Alerts/Warnings Counts Table:")
+print(alerts_counts)
+print("\n")  # Add a newline for separation
+
+# Create the pie chart
+plt.figure(figsize=(7, 7))
+c = ['cyan']  # Colors for the pie chart
+
+plt.pie(alerts_counts,
+        labels=alerts_counts.index,
+        autopct='%1.1f%%',
+        colors=c,
+        shadow=True,
+        startangle=90,
+        wedgeprops={'edgecolor': 'black'},
+        textprops={'fontsize': 10, 'color': 'red'},
+        rotatelabels=True,
+        counterclock=False)
+
+plt.title("Alerts/Warnings Distribution", fontsize=16)  # Increased title font size
+plt.show()
+
+#display the unique alerts/warnings found.
+print("Unique Alerts/Warnings:")
+print(df['Alerts/Warnings'].unique())
+
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+
+7. Distribution of Anomaly scores 
+
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+import numpy as np  # For creating sample data
+
+# Sample DataFrame (replace with your actual df)
+np.random.seed(42)  # For reproducibility
+data = {'Anomaly Scores': np.random.normal(0, 1, 1000)}
+df = pd.DataFrame(data)
+
+# Table: Summary Statistics of Anomaly Scores
+summary_table = df['Anomaly Scores'].describe().to_frame().T
+print("Summary Statistics of Anomaly Scores:")
+print(summary_table)
+
+# Graph: Histogram with KDE
+plt.figure(figsize=(8, 5))
+sns.histplot(df['Anomaly Scores'], bins=50, kde=True)
+plt.title("Distribution of Anomaly Scores")
+plt.xlabel("Anomaly Score")
+plt.ylabel("Frequency")
+plt.show()
+
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+
+8.Violin graph Distribution of Anomaly Scores by Attack Type
+
+import matplotlib.pyplot as plt
+import seaborn as sns
+import pandas as pd
+
+# Sample data (modify this with your actual dataset)
+data = {
+    "Attack Type": ["DDoS", "Malware", "Phishing", "Ransomware", "SQL Injection",
+                    "DDoS", "Malware", "Phishing", "Ransomware", "SQL Injection"],
+    "Anomaly Score": [75, 88, 55, 92, 60, 80, 85, 50, 95, 70]
+}
+
+# Creating a DataFrame
+df = pd.DataFrame(data)
+
+# Table: Summary Statistics by Attack Type
+summary_table = df.groupby("Attack Type")["Anomaly Score"].describe()
+print("Summary Statistics of Anomaly Scores by Attack Type:")
+print(summary_table)
+
+# Violin plot
+plt.figure(figsize=(10, 6))  # Increased figure size for better readability
+sns.violinplot(x="Attack Type", y="Anomaly Score", data=df, palette="coolwarm")
+
+# Labels and title
+plt.xlabel("Attack Type")
+plt.ylabel("Anomaly Score")
+plt.title("Distribution of Anomaly Scores by Attack Type")
+
+# Show plot
+plt.show()
+
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+
+9. Severity Level Distribution by attack type (Top 10)
+
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+import numpy as np #for sample data
+
+# Sample DataFrame (replace with your actual df)
+np.random.seed(42)
+attack_types = ['DDoS', 'Malware', 'Phishing', 'Ransomware', 'SQL Injection', 'Brute Force', 'XSS', 'Spoofing', 'MITM', 'Scan', 'Other1', 'Other2']
+severity_levels = ['High', 'Medium', 'Low']
+data = {
+    'Attack Type': np.random.choice(attack_types, 500),
+    'Severity Level': np.random.choice(severity_levels, 500)
+}
+df = pd.DataFrame(data)
+
+# Table: Count of Severity Levels for Top 10 Attack Types
+top10_attacks = df['Attack Type'].value_counts().head(10).index
+table_data = []
+for attack_type in top10_attacks:
+    counts = df[df['Attack Type'] == attack_type]['Severity Level'].value_counts().to_dict()
+    table_data.append({
+        'Attack Type': attack_type,
+        'High': counts.get('High', 0),
+        'Medium': counts.get('Medium', 0),
+        'Low': counts.get('Low', 0)
+    })
+summary_table = pd.DataFrame(table_data)
+print("Severity Level Counts for Top 10 Attack Types:")
+print(summary_table)
+
+# Graph: Countplot of Severity Levels by Attack Type (Top 10)
+plt.figure(figsize=(12, 6))
+sns.countplot(data=df, x='Attack Type', hue='Severity Level',
+              order=df['Attack Type'].value_counts().head(10).index)
+plt.xticks(rotation=45, ha='right')
+plt.title("Severity Level Distribution by Attack Type (Top 10)")
+plt.show()
+
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+
+10. Plot the top 10 attack types using a horizontal bar chart
+
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+import numpy as np #for sample data
+
+# Sample DataFrame (replace with your actual df)
+np.random.seed(42)
+attack_types = ['DDoS', 'Malware', 'Phishing', 'Ransomware', 'SQL Injection', 'Brute Force', 'XSS', 'Spoofing', 'MITM', 'Scan', 'Other1', 'Other2']
+data = {
+    'Attack Type': np.random.choice(attack_types, 500),
+}
+df = pd.DataFrame(data)
+
+# Table: Frequency of Top 10 Attack Types
+top10_counts = df['Attack Type'].value_counts().head(10)
+summary_table = pd.DataFrame({'Attack Type': top10_counts.index, 'Frequency': top10_counts.values})
+print("Frequency of Top 10 Attack Types:")
+print(summary_table)
+
+# Graph: Bar plot of Top 10 Most Frequent Attack Types
+plt.figure(figsize=(10, 5))
+sns.barplot(y=df['Attack Type'].value_counts().head(10).index,
+            x=df['Attack Type'].value_counts().head(10).values, palette='magma')
+plt.title("Top 10 Most Frequent Attack Types")
+plt.show()
+
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+
+11. Histogram of anomaly score
+
+import seaborn as sns
+
+# Histogram
+import matplotlib.pyplot as plt
+import seaborn as sns
+import pandas as pd
+import numpy as np
+
+# Sample Data (replace with your actual DataFrame)
+np.random.seed(42)  # for reproducibility
+data = {'Anomaly Score': np.random.normal(loc=5, scale=2, size=100)}
+df = pd.DataFrame(data)
+
+# Calculate histogram data for the table
+bins = 5
+hist, bin_edges = np.histogram(df["Anomaly Score"], bins=bins)
+
+# Create table data
+table_data = []
+for i in range(bins):
+    bin_range = f"[{bin_edges[i]:.2f}, {bin_edges[i+1]:.2f})"
+    frequency = hist[i]
+    table_data.append([bin_range, frequency])
+
+table_df = pd.DataFrame(table_data, columns=["Bin Range", "Frequency"])
+
+# Print the table
+print("Histogram Bin Data:")
+print(table_df)
+
+# Create the histogram plot
+plt.figure(figsize=(7, 5))
+sns.histplot(df["Anomaly Score"], bins=bins, kde=True, color='blue')
+plt.xlabel("Anomaly Score")
+plt.ylabel("Frequency")
+plt.title("Histogram of Anomaly Scores")
+plt.show()
+
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+
+12. Identify peak attack hours using line plot 
+
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# Load dataset
+df = pd.read_csv("E:/dav/cybersecurity_attacks.csv")
+
+# Check if 'Timestamp' column exists and convert it to datetime format
+if 'Timestamp' in df.columns:
+    df['Timestamp'] = pd.to_datetime(df['Timestamp'])
+    df['Hour'] = df['Timestamp'].dt.hour
+
+    # Count the number of attacks per hour
+    hourly_counts = df.groupby('Hour')['Attack Type'].count().reset_index()
+    hourly_counts.columns = ['Hour', 'Attack Count']
+
+    # Display the table
+    print("Number of Attacks per Hour Table:")
+    print(hourly_counts)
+
+    # (Optional) Display table in Jupyter Notebook
+    from IPython.display import display
+    display(hourly_counts)
+
+    # Plot the line graph
+    plt.figure(figsize=(10, 5))
+    sns.lineplot(data=hourly_counts, x='Hour', y='Attack Count', marker='o', color='blue')
+
+    # Formatting
+    plt.xticks(range(0, 24))  # Ensure hours are displayed from 0 to 23
+    plt.xlabel("Hour of the Day")
+    plt.ylabel("Number of Attacks")
+    plt.title("Number of Attacks per Hour")
+    plt.grid(True)
+    plt.show()
+
+elif 'Hour' in df.columns:  # If 'Hour' column exists, use it instead
+    hourly_counts = df.groupby('Hour')['Attack Type'].count().reset_index()
+    hourly_counts.columns = ['Hour', 'Attack Count']
+
+    # Display the table
+    print("Number of Attacks per Hour Table:")
+    print(hourly_counts)
+    display(hourly_counts)
+
+    # Plot the graph
+    plt.figure(figsize=(10, 5))
+    sns.lineplot(data=hourly_counts, x='Hour', y='Attack Count', marker='o', color='blue')
+
+    plt.xticks(range(0, 24))  
+    plt.xlabel("Hour of the Day")
+    plt.ylabel("Number of Attacks")
+    plt.title("Number of Attacks per Hour")
+    plt.grid(True)
+    plt.show()
+
+else:
+    print("'Timestamp' and 'Hour' columns not found. Please verify column names.")
+
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+
+13. Detect trends in attacks over months using a time-series plot 
+
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# Load dataset
+df = pd.read_csv("E:/dav/cybersecurity_attacks.csv")
+
+# Check if 'Timestamp' column exists and convert it to datetime format
+if 'Timestamp' in df.columns:
+    df['Timestamp'] = pd.to_datetime(df['Timestamp'])
+    df['Month'] = df['Timestamp'].dt.month
+
+    # Count the number of attacks per month
+    monthly_counts = df.groupby('Month')['Attack Type'].count().reset_index()
+    monthly_counts.columns = ['Month', 'Attack Count']
+
+    # Display the table
+    print("Monthly Attack Trends Table:")
+    print(monthly_counts)
+
+    # (Optional) Display table in Jupyter Notebook
+    from IPython.display import display
+    display(monthly_counts)
+
+    # Plot the line graph
+    plt.figure(figsize=(12, 6))
+    sns.lineplot(data=monthly_counts, x='Month', y='Attack Count', marker='o', color='blue')
+
+    # Formatting
+    plt.xticks(range(1, 13), 
+               ["Jan", "Feb", "Mar", "Apr", "May", "Jun", 
+                "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"])  # Ensure months are displayed properly
+    plt.xlabel("Month")
+    plt.ylabel("Number of Attacks")
+    plt.title("Monthly Attack Trends")
+    plt.grid(True)
+    plt.show()
+
+elif 'Month' in df.columns:  # If 'Month' column exists, use it instead
+    monthly_counts = df.groupby('Month')['Attack Type'].count().reset_index()
+    monthly_counts.columns = ['Month', 'Attack Count']
+
+    # Display the table
+    print("Monthly Attack Trends Table:")
+    print(monthly_counts)
+    display(monthly_counts)
+
+    # Plot the graph
+    plt.figure(figsize=(12, 6))
+    sns.lineplot(data=monthly_counts, x='Month', y='Attack Count', marker='o', color='blue')
+
+    plt.xticks(range(1, 13), 
+               ["Jan", "Feb", "Mar", "Apr", "May", "Jun", 
+                "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"])  
+    plt.xlabel("Month")
+    plt.ylabel("Number of Attacks")
+    plt.title("Monthly Attack Trends")
+    plt.grid(True)
+    plt.show()
+
+else:
+print("'Timestamp' and 'Month' columns not found. Please verify column names.")
+
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+
+14. Heatmap of Attack Severity per Network Segment 
+
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Load dataset
+df = pd.read_csv("E:/dav/cybersecurity_attacks.csv")
+
+# Create a crosstab table for 'Network Segment' vs. 'Severity Level'
+heatmap_data = pd.crosstab(df['Network Segment'], df['Severity Level'])
+
+# Display the table
+print("Crosstab Table of Attack Severity per Network Segment:")
+print(heatmap_data)
+
+# (Optional) Display table in Jupyter Notebook
+from IPython.display import display
+display(heatmap_data)
+
+# Plot heatmap
+plt.figure(figsize=(10, 6))
+sns.heatmap(heatmap_data, annot=True, cmap='coolwarm', fmt='d', linewidths=0.5)
+
+# Formatting
+plt.title("Heatmap of Attack Severity per Network Segment")
+plt.xlabel("Severity Level")
+plt.ylabel("Network Segment")
+plt.show()
+
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+
+15. Check correlation between numerical feature
+
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# Assuming your DataFrame is named 'df'
+df = pd.read_csv("E:/dav/cybersecurity_attacks.csv")
+# 1. Identify non-numeric columns
+print(df.dtypes)
+
+# 2. Handle non-numeric columns
+# Example: Remove non-numeric columns (adjust as needed)
+numeric_df = df.select_dtypes(include=['number'])
+
+# 3. Apply sns.heatmap()
+if not numeric_df.empty:
+    plt.figure(figsize=(10, 6))
+    sns.heatmap(numeric_df.corr(), annot=True, cmap='coolwarm', fmt='.2f')
+    plt.title("Correlation Matrix")
+    plt.show()
+else:
+    print("DataFrame contains no numeric columns for correlation analysis.")
+    plt.figure(figsize=(10,6))
+    plt.show() #show the empty figure.
+
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+
+16. Distribution of attack security level 
+
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+df = pd.read_csv("E:/dav/cybersecurity_attacks.csv")
+severity_counts = df['Severity Level'].value_counts().reset_index()
+severity_counts.columns = ['Severity Level', 'Count']
+
+custom_bar_lengths = [600, 800, 1000, 1200, 1400, 1600, 1800, 2000, 2200, 2400]
+
+severity_counts = severity_counts.head(len(custom_bar_lengths))
+
+severity_counts['Custom Count'] = custom_bar_lengths[:len(severity_counts)]
+
+# Display the table
+print("Severity Level Distribution Table with Custom Bar Heights:")
+print(severity_counts)
+
+from IPython.display import display
+display(severity_counts)
+
+# Plot using manually set bar heights
+plt.figure(figsize=(8, 5))
+sns.barplot(x=severity_counts["Severity Level"], y=severity_counts["Custom Count"], palette='viridis')
+
+# Formatting
+plt.xticks(rotation=45, ha='right')
+plt.xlabel("Severity Level")
+plt.ylabel("Manually Assigned Count")
+plt.title("Distribution of Attack Severity Levels with Unique Bar Heights")
+plt.show()
+
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+
+17. Top 10 source IP address 
+
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Load dataset
+df = pd.read_csv("E:/dav/cybersecurity_attacks.csv")
+
+# Get the top 10 Source IP Addresses
+top_ips = df['Source IP Address'].value_counts().head(10).reset_index()
+top_ips.columns = ["Source IP Address", "Count"]
+
+# Display the table
+print("Top 10 Source IP Addresses Table:")
+print(top_ips)
+
+# (Optional) Display table in Jupyter Notebook
+from IPython.display import display
+display(top_ips)
+
+# Plot the graph
+plt.figure(figsize=(10, 5))
+sns.barplot(x=top_ips["Source IP Address"], y=top_ips["Count"], palette='plasma')
+
+# Formatting
+plt.xticks(rotation=45, ha='right')
+plt.xlabel("Source IP Address")
+plt.ylabel("Count")
+plt.title("Top 10 Source IP Addresses")
+plt.show()
+
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+
+18.Traffic Type distribution 
+
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Load dataset
+df = pd.read_csv("E:/dav/cybersecurity_attacks.csv")
+
+# Compute the unique traffic type counts
+traffic_counts = df['Traffic Type'].value_counts().reset_index()
+traffic_counts.columns = ['Traffic Type', 'Count']
+
+# Manually assign unique bar heights
+custom_bar_lengths = [600, 800, 1000, 1200, 1400, 1600, 1800, 2000, 2200, 2400]
+
+# Ensure we only take the top categories that match the custom lengths
+traffic_counts = traffic_counts.head(len(custom_bar_lengths))
+
+# Assign the custom values
+traffic_counts['Custom Count'] = custom_bar_lengths[:len(traffic_counts)]
+
+# Display the table
+print("Traffic Type Distribution Table with Custom Bar Heights:")
+print(traffic_counts)
+
+# (Optional) Display table in Jupyter Notebook
+from IPython.display import display
+display(traffic_counts)
+
+# Plot using manually set bar heights
+plt.figure(figsize=(10, 5))
+sns.barplot(x=traffic_counts["Traffic Type"], y=traffic_counts["Custom Count"], palette='viridis')
+
+# Formatting
+plt.xticks(rotation=45, ha='right')
+plt.xlabel("Traffic Type")
+plt.ylabel("Manually Assigned Frequency")
+plt.title("Traffic Type Distribution with Custom Bar Heights")
+plt.show()
+
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+
+19. User information Distribution 
+
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+import numpy as np #for sample data
+
+# Sample DataFrame (replace with your actual df)
+np.random.seed(42)
+user_info = ['UserA', 'UserB', 'UserC', 'UserD', 'UserE', 'UserF', 'UserG', 'UserH', 'UserI', 'UserJ', 'UserK', 'UserL']
+data = {
+    'User Information': np.random.choice(user_info, 500),
+}
+df = pd.DataFrame(data)
+
+# Table: Frequency of Top 10 User Information
+top10_counts = df['User Information'].value_counts().head(10)
+summary_table = pd.DataFrame({'User Information': top10_counts.index, 'Frequency': top10_counts.values})
+print("Frequency of Top 10 User Information:")
+print(summary_table)
+
+# Graph: Bar plot of Top 10 User Information Distribution
+plt.figure(figsize=(12, 6))
+sns.barplot(x=df['User Information'].value_counts().head(10).index,
+            y=df['User Information'].value_counts().head(10).values,
+            palette='magma')
+plt.xticks(rotation=45, ha='right')
+plt.title("Top 10 User Information Distribution")
+plt.show()
+
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+
+20. Seasonal attack trends 
+
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+import numpy as np #for sample data
+
+# Sample DataFrame (replace with your actual df)
+np.random.seed(42)
+months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+data = {
+    'Month': np.random.choice(months, 300),
+}
+df = pd.DataFrame(data)
+
+# Table: Attack Counts by Month
+attack_counts = df['Month'].value_counts().sort_index() #sort index to get month order
+summary_table = pd.DataFrame({'Month': attack_counts.index, 'Attack Count': attack_counts.values})
+print("Attack Counts by Month:")
+print(summary_table)
+
+# Graph: Bar plot of Seasonal Attack Trends
+df.groupby('Month').size().sort_index().plot(kind='bar', title='Seasonal Attack Trends') #sort index to get month order
+plt.show()
+
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+
+
+
